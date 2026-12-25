@@ -1,17 +1,62 @@
 # Fontra Spacing Lab
 
-Compact, horizontal-scroll-only workspace for typeface spacing analysis, Unicode language coverage checks, specimen previews, and heuristic kerning assistance with `.fea` export.
+Version: 0.1.0  
+Target: Fontra 2026.12.0 or newer (local JavaScript plugin architecture)
 
-## Files
-- `plugin.json` — Plugin manifest
-- `init.js` — Sidebar UI, horizontal tabs/panels, Light/Dark/System theme system
-- `core.js` — Defensive Fontra adapter, metrics analyzer, heuristic kerning, `.fea` export
-- `languages.js` — Unicode character presets and coverage evaluator
-- `icon.svg` — Sidebar icon
-- `VERSION` — Version string
-- `LICENSE` — MIT License
+A compact sidebar workspace for glyph-sequence checks, cmap-based language coverage, specimen text exploration, and manual kerning feature export.
 
-## Package as ZIP
-Run from the folder containing these files:
-```bash
-zip -r fontra-spacing-lab.zip fontra-spacing-lab/
+## Install
+
+1. Download and extract `Fontra-Spacing-Lab.zip`.
+2. In Fontra Pak, open Preferences and locate the local plugins folder setting. Put the extracted `fontra-spacing-lab` directory in that folder.
+3. Restart Fontra Pak, or reload the Fontra browser client if your build supports plugin reload.
+4. Open a font project. Find **Fontra Spacing Lab** in the right sidebar panels.
+
+For source/development builds, use the Fontra local plugin directory documented by your installed build. Plugin entry point is `plugin.json` → `init.js` → exported `start()`.
+
+## Included workspaces
+
+- **Reference:** custom glyph sequences and cmap existence checks; sandbox-only sidebearing inputs.
+- **Spacing:** custom sequence tester and uppercase/lowercase/common sequence presets.
+- **Language:** multi-select language presets and character coverage analysis grouped by broad character classes.
+- **Specimen:** editable sample text, preset strings, font size, line height, and tracking controls.
+- **Kerning:** common pair picker, manual value field, and `.fea` pair-rule export.
+- **Themes:** Light, Dark, and System, applied immediately.
+
+## Verified integration surface
+
+The plugin follows the current Fontra local plugin manifest and sidebar-panel pattern demonstrated by the official `fontra-reference-font` plugin: `Panel` from `fontra/editor/panel.js`, `getContentElement()`, `customElements.define()`, and `editorController.addSidebarPanel(panel, "right")`. It reads `editorController.fontController.glyphMap`, a property used by the same working plugin.
+
+## Deliberate limitations
+
+This release does **not** claim full spacing/kerning editing or optical analysis. The verified public plugin example used as its integration reference exposes glyph-map access but does not establish documented methods for fetching arbitrary glyph outline/metric data, changing sidebearings, updating kerning, or invoking undo transactions. Therefore:
+
+- LSB, RSB, advance width, outlines, and geometry comparisons are not fabricated.
+- Sidebearing inputs are local test values and do not mutate the font.
+- Spacing adjustments are not written to glyphs.
+- Kerning values are manually entered; no geometry-based suggestion engine is claimed.
+- Kerning export writes a `.fea` snippet only; it does not change the font's feature table.
+- Specimen preview uses a browser serif fallback, not the active Fontra font.
+- Language results are practical character-cmap coverage checks, not Monotype/MyFonts certification.
+
+## Layout
+
+The tab strip and panel viewport scroll horizontally (`overflow-x: auto; overflow-y: hidden`). Only the selected tab panel is displayed. Panels use intrinsic width and horizontal cards; there is no intentionally added vertical scrolling region.
+
+## Development checks
+
+Run the included static checks from this directory:
+
+```sh
+node --check init.js
+node --check core.js
+node --check languages.js
+```
+
+A browser/Fontra Pak integration test is still required for the target installation. This package has not been launched inside a Fontra instance in this build environment, so it is not marked as Fontra-integration-tested.
+
+## References
+
+- Fontra plugin mechanism: https://github.com/fontra/fontra/blob/main/docs/plugin-structure.md
+- Working sidebar plugin example: https://github.com/fontra/fontra-reference-font
+- Fontra Pak releases: https://github.com/fontra/fontra-pak/releases

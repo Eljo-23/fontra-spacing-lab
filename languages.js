@@ -1,173 +1,36 @@
-/**
- * Language character coverage presets for Fontra Spacing Lab.
- * Grouped into: uppercase, lowercase, numerals, punctuation, diacritics, special.
- * These represent general Unicode character coverage checks—not official
- * Monotype or MyFonts certification standards.
- */
+const basicLatin = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+const punctuation = ".,:;!?¡¿'\"“”‘’()[]{}<>/\\@#$%&*+-=—–_…·";
 
-const BASE_NUMERALS = "0123456789";
-const BASE_PUNCTUATION = ".,:;!?-'\"()[]/&–—…";
-const BASE_SPECIAL = "@#$%+*=<>{}|~^`\\";
-const ASCII_UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-const ASCII_LOWER = "abcdefghijklmnopqrstuvwxyz";
-
-export const LANGUAGE_PRESETS = {
-  english: {
-    id: "english",
-    name: "English",
-    sampleWords: ["Hamburg", "Typography", "Spacing", "Minimum", "Adhesion"],
-    sampleParagraph:
-      "Sphinx of black quartz, judge my vow. Clear spacing keeps dense paragraphs comfortable to read at every size.",
-    groups: {
-      uppercase: [...ASCII_UPPER],
-      lowercase: [...ASCII_LOWER],
-      numerals: [...BASE_NUMERALS],
-      punctuation: [...BASE_PUNCTUATION],
-      diacritics: [],
-      special: [...BASE_SPECIAL],
-    },
-  },
-  indonesian: {
-    id: "indonesian",
-    name: "Indonesian",
-    sampleWords: ["Keterbacaan", "Tipografi", "Huruf", "Jarak", "Seimbang"],
-    sampleParagraph:
-      "Tata letak huruf yang seimbang membantu pembaca menelusuri paragraf panjang tanpa cepat lelah.",
-    groups: {
-      uppercase: [...ASCII_UPPER],
-      lowercase: [...ASCII_LOWER],
-      numerals: [...BASE_NUMERALS],
-      punctuation: [...BASE_PUNCTUATION],
-      diacritics: [],
-      special: [...BASE_SPECIAL],
-    },
-  },
-  french: {
-    id: "french",
-    name: "French",
-    sampleWords: ["Élégance", "Garçon", "Cœur", "Noël", "À propos"],
-    sampleParagraph:
-      "Voix ambiguë d’un cœur qui au zéphyr préfère les jattes de kiwis. Les accents guident le rythme de lecture.",
-    groups: {
-      uppercase: [...ASCII_UPPER],
-      lowercase: [...ASCII_LOWER],
-      numerals: [...BASE_NUMERALS],
-      punctuation: [...".,:;!?-'\"()[]/&«»–—…’"],
-      diacritics: [..."ÀÂÄÆÇÉÈÊËÎÏÔŒÙÛÜŸàâäæçéèêëîïôœùûüÿ"],
-      special: [...BASE_SPECIAL, "€"],
-    },
-  },
-  german: {
-    id: "german",
-    name: "German",
-    sampleWords: ["Größe", "Übung", "Straße", "Ähnlich", "Zwölf"],
-    sampleParagraph:
-      "Franz jagt im komplett verwahrlosten Taxi quer durch Bayern. Großzügige Laufweiten verbessern die Lesbarkeit.",
-    groups: {
-      uppercase: [...ASCII_UPPER],
-      lowercase: [...ASCII_LOWER],
-      numerals: [...BASE_NUMERALS],
-      punctuation: [...".,:;!?-'\"()[]/&„“‚’–—…"],
-      diacritics: [..."ÄÖÜẞäöüß"],
-      special: [...BASE_SPECIAL, "€", "§"],
-    },
-  },
-  spanish: {
-    id: "spanish",
-    name: "Spanish",
-    sampleWords: ["Español", "Mañana", "Pingüino", "Diseño", "Rápido"],
-    sampleParagraph:
-      "El veloz murciélago hindú comía feliz cardillo y kiwi. La cigüeña tocaba el saxofón detrás del palenque de paja.",
-    groups: {
-      uppercase: [...ASCII_UPPER],
-      lowercase: [...ASCII_LOWER],
-      numerals: [...BASE_NUMERALS],
-      punctuation: [...".,:;!?¿¡-'\"()[]/&–—…"],
-      diacritics: [..."ÁÉÍÑÓÚÜáéíñóúü"],
-      special: [...BASE_SPECIAL, "€"],
-    },
-  },
-  latin_extended_basic: {
-    id: "latin_extended_basic",
-    name: "Latin Extended (Basic)",
-    sampleWords: ["Łódź", "Český", "Gdańsk", "Välkommen", "Ångström"],
-    sampleParagraph:
-      "Combined diacritic coverage check across Western, Northern, and Central European Latin characters.",
-    groups: {
-      uppercase: [...ASCII_UPPER],
-      lowercase: [...ASCII_LOWER],
-      numerals: [...BASE_NUMERALS],
-      punctuation: [...".,:;!?¿¡-'\"()[]/&«»„“–—…’"],
-      diacritics: [
-        ..."ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞẞ",
-        ..."àáâãäåæçèéêëìíîïðñòóôõöøùúûüýþß",
-        ..."ĀāĂăĄąĆćČčĎďĐđĒēĖėĘęĚěĞğĪīĮįİıŁłŃńŇňŌōŐőŒœŔŕŘřŚśŞşŠšŤťŪūŮůŰűŹźŻżŽž",
-      ],
-      special: [...BASE_SPECIAL, "€", "£", "¥", "§", "°"],
-    },
-  },
+// Character inventories are practical language-coverage presets, not certification lists.
+export const LANGUAGES = {
+  en: { name: "English", extra: "", sample: "The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs." },
+  id: { name: "Indonesian", extra: "", sample: "Saya belajar tipografi dan merancang huruf untuk berbagai kebutuhan desain." },
+  fr: { name: "French", extra: "ÀÂÆÇÉÈÊËÎÏÔŒÙÛÜŸàâæçéèêëîïôœùûüÿ", sample: "Portez ce vieux whisky au juge blond qui fume. Où est déjà Noël ?" },
+  de: { name: "German", extra: "ÄÖÜẞäöüß", sample: "Franz jagt im komplett verwahrlosten Taxi quer durch Bayern. Grüße aus Köln!" },
+  es: { name: "Spanish", extra: "ÁÉÍÑÓÚÜ¡¿áéíñóúü", sample: "El pingüino Wenceslao hizo kilómetros bajo exhaustiva lluvia y frío." },
+  pt: { name: "Portuguese", extra: "ÁÂÃÀÇÉÊÍÓÔÕÚÜáâãàçéêíóôõúü", sample: "Luís e João põem açúcar no café; a ação começa amanhã." },
+  tr: { name: "Turkish", extra: "ÇĞİÖŞÜçğıöşü", sample: "Pijamalı hasta yağız şoföre çabucak güvendi." },
+  vi: { name: "Vietnamese", extra: "ĂÂĐÊÔƠƯăâđêôơưÀÁẢÃẠẦẤẨẪẬẮẮẲẴẶÈÉẺẼẸỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌỒỐỔỖỘỜỚỞỠỢÙÚỦŨỤỪỨỬỮỰỲÝỶỸỴàáảãạầấẩẫậằắẳẵặèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ", sample: "Tiếng Việt có dấu sắc, huyền, hỏi, ngã và nặng." },
+  pl: { name: "Polish", extra: "ĄĆĘŁŃÓŚŹŻąćęłńóśźż", sample: "Pchnąć w tę łódź jeża lub ośm skrzyń fig." },
+  cs: { name: "Czech", extra: "ÁČĎÉĚÍŇÓŘŠŤÚŮÝŽáčďéěíňóřšťúůýž", sample: "Příliš žluťoučký kůň úpěl ďábelské ódy." },
+  ro: { name: "Romanian", extra: "ĂÂÎȘȚăâîșțŞŢşţ", sample: "Învățăm să scriem corect în limba română." },
+  nl: { name: "Dutch", extra: "Ĳĳ", sample: "Pa's wijze lynx bezag vroom het fikse aquaduct." }
 };
 
-export const COVERAGE_GROUP_ORDER = [
-  "uppercase",
-  "lowercase",
-  "numerals",
-  "punctuation",
-  "diacritics",
-  "special",
-];
-
-export const COVERAGE_GROUP_LABELS = {
-  uppercase: "Uppercase",
-  lowercase: "Lowercase",
-  numerals: "Numerals",
-  punctuation: "Punctuation",
-  diacritics: "Diacritics",
-  special: "Special",
+export const CATEGORY_SETS = {
+  uppercase: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  lowercase: "abcdefghijklmnopqrstuvwxyz",
+  numerals: "0123456789",
+  punctuation,
+  diacritics: "ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿĂăĄąĆćČčĎďĐđĘęĚěĞğİıŁłŃńŇňŐőŒœŘřŚśŞşŠšȘșȚțŤťŮůŰűŹźŻżŽžƠơƯư",
+  special: "©®™€£¥¢§¶†‡•°µ×÷±≠≤≥∞"
 };
 
-/**
- * Evaluate coverage for one or more selected language preset IDs.
- * @param {string[]} presetIds
- * @param {Set<string>} availableChars
- */
-export function evaluateCoverage(presetIds, availableChars) {
-  const merged = {};
-  for (const key of COVERAGE_GROUP_ORDER) {
-    merged[key] = new Set();
-  }
+export function getRequiredCharacters(languageCodes) {
+  const extra = languageCodes.map((code) => LANGUAGES[code]?.extra || "").join("");
+  return [...new Set([...basicLatin, ...punctuation, ...CATEGORY_SETS.special, ...extra])];
+}
 
-  for (const id of presetIds) {
-    const preset = LANGUAGE_PRESETS[id];
-    if (!preset) continue;
-    for (const key of COVERAGE_GROUP_ORDER) {
-      for (const ch of preset.groups[key] || []) {
-        merged[key].add(ch);
-      }
-    }
-  }
-
-  const groups = {};
-  let totalRequired = 0;
-  let totalSupported = 0;
-
-  for (const key of COVERAGE_GROUP_ORDER) {
-    const required = [...merged[key]];
-    const supported = required.filter((ch) => availableChars.has(ch));
-    const missing = required.filter((ch) => !availableChars.has(ch));
-    totalRequired += required.length;
-    totalSupported += supported.length;
-    groups[key] = { required, supported, missing };
-  }
-
-  const percentage =
-    totalRequired === 0 ? 100 : Math.round((totalSupported / totalRequired) * 1000) / 10;
-
-  return {
-    totalRequired,
-    totalSupported,
-    totalMissing: totalRequired - totalSupported,
-    percentage,
-    groups,
-  };
+export function getSampleText(languageCodes) {
+  return languageCodes.map((code) => LANGUAGES[code]?.sample).filter(Boolean).join("\n\n");
 }
