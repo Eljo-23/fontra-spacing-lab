@@ -1,0 +1,14 @@
+{
+  "name": "Fontra Spacing Lab",
+  "id": "fontra-spacing-lab",
+  "version": "1.0.0",
+  "description": "Compact horizontal-scroll workspace for spacing analysis, language coverage, specimen previews, and heuristic kerning assistance.",
+  "author": "Community",
+  "license": "MIT",
+  "entry": "init.js",
+  "icon": "icon.svg",
+  "ui": {
+    "placement": "sidebar",
+    "defaultOpen": false
+  }
+}
