@@ -1,11 +1,13 @@
 # Fontra Spacing Lab
 
-Version: 0.1.0  
+Version: 0.1.2  
 Target: Fontra 2026.12.0 or newer (local JavaScript plugin architecture)
 
 A compact sidebar workspace for glyph-sequence checks, cmap-based language coverage, specimen text exploration, and manual kerning feature export.
 
 ## Install
+
+**Important:** extract the ZIP first. The folder you add to Fontra Pak must be the `fontra-spacing-lab` folder itself, with `plugin.json` directly inside it. Do not point Fontra at the ZIP or at its parent folder.
 
 1. Download and extract `Fontra-Spacing-Lab.zip`.
 2. In Fontra Pak, open Preferences and locate the local plugins folder setting. Put the extracted `fontra-spacing-lab` directory in that folder.
@@ -60,3 +62,19 @@ A browser/Fontra Pak integration test is still required for the target installat
 - Fontra plugin mechanism: https://github.com/fontra/fontra/blob/main/docs/plugin-structure.md
 - Working sidebar plugin example: https://github.com/fontra/fontra-reference-font
 - Fontra Pak releases: https://github.com/fontra/fontra-pak/releases
+
+
+## 0.1.1 loading fix
+
+- Set `iconPath` on the instantiated panel, avoiding a class-field/prototype overwrite.
+- Validate the sidebar registration API before registering.
+- Emit a clear console message on successful registration and a detailed error on failure.
+
+If the panel still does not appear, inspect the Fontra browser developer console for the `Fontra Spacing Lab failed to register` message and share the complete error.
+
+## 0.1.2 layout correction
+
+- Inactive workspaces are hidden with the native `hidden` attribute, not CSS classes alone.
+- Sidebar root and viewport now constrain vertical overflow; both tab strip and workspace viewport explicitly support horizontal scrolling.
+- High-contrast light/dark colors are defined directly to avoid washed-out inherited theme tokens.
+- Theme preference storage is guarded for embedded browser contexts.

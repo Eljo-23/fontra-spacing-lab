@@ -44,54 +44,57 @@ function charLabel(char) { return `U+${char.codePointAt(0).toString(16).toUpperC
 
 export default class FontraSpacingLabPanel extends Panel {
   identifier = "fontra-spacing-lab-panel";
-  iconPath = "/images/spacing-lab.svg";
 
   static styles = `
-    .sidebar-spacing-lab { width:100%; height:100%; min-width:0; min-height:0; display:flex; flex-direction:column; color:var(--text-foreground-color, #222); background:var(--panel-background-color, #fff); box-sizing:border-box; font:12px/1.4 var(--fontra-ui-font, sans-serif); }
+    :host { display:block; width:100%; height:100%; min-width:0; min-height:0; overflow:hidden; }
+    .sidebar-spacing-lab { width:100%; height:100%; min-width:0; min-height:0; display:flex; flex-direction:column; overflow:hidden; color:#202124; background:#fff; box-sizing:border-box; font:12px/1.4 var(--fontra-ui-font, Arial, sans-serif); }
+    .sidebar-spacing-lab[data-theme=dark] { color:#f1f3f4; background:#202124; }
     .sidebar-spacing-lab * { box-sizing:border-box; }
-    .sl-toolbar { display:flex; align-items:center; gap:6px; padding:7px; border-bottom:1px solid var(--panel-border-color, #ccc); flex:0 0 auto; }
-    .sl-tabs { display:flex; flex:1 1 auto; min-width:0; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; gap:3px; }
-    .sl-tab { flex:0 0 auto; border:1px solid var(--panel-border-color, #bbb); border-radius:5px; background:var(--panel-background-color, #fff); color:inherit; padding:5px 8px; cursor:pointer; white-space:nowrap; }
-    .sl-tab[aria-selected=true] { background:var(--selected-background-color, #e4e7ff); border-color:var(--accent-color, #5965d8); color:var(--text-foreground-color, #222); }
-    .sl-theme { width:76px; flex:0 0 76px; }
-    .sl-viewport { width:100%; min-width:0; flex:1 1 auto; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; }
-    .sl-panel { display:none; width:max-content; min-width:100%; padding:9px; gap:9px; align-items:flex-start; white-space:normal; }
-    .sl-panel.active { display:flex; }
-    .sl-card { flex:0 0 auto; min-width:180px; max-width:340px; border:1px solid var(--panel-border-color, #ccc); border-radius:7px; padding:8px; background:var(--panel-background-color, #fff); }
+    .sl-toolbar { display:flex; align-items:center; gap:5px; padding:6px; border-bottom:1px solid #c8c8c8; flex:0 0 auto; min-width:0; }
+    [data-theme=dark] .sl-toolbar { border-color:#555; }
+    .sl-tabs { display:flex; flex:1 1 auto; min-width:0; overflow-x:auto!important; overflow-y:hidden!important; scrollbar-width:thin; gap:3px; white-space:nowrap; }
+    .sl-tab { flex:0 0 auto; border:1px solid #b8b8b8; border-radius:4px; background:#f5f5f5; color:#202124; padding:5px 7px; cursor:pointer; white-space:nowrap; font:inherit; }
+    [data-theme=dark] .sl-tab { background:#303134; color:#f1f3f4; border-color:#666; }
+    .sl-tab[aria-selected=true] { background:#dce5ff; border-color:#526fc5; color:#172b59; font-weight:650; }
+    [data-theme=dark] .sl-tab[aria-selected=true] { background:#394b75; color:#fff; }
+    .sl-theme { width:72px; flex:0 0 72px; min-width:0; }
+    .sl-viewport { display:block; width:100%; min-width:0; min-height:0; flex:1 1 auto; overflow-x:auto!important; overflow-y:hidden!important; overscroll-behavior-x:contain; touch-action:pan-x; scrollbar-width:thin; }
+    .sl-panel { display:flex; width:max-content; min-width:100%; min-height:100%; padding:8px; gap:8px; align-items:flex-start; white-space:normal; }
+    .sl-panel[hidden] { display:none!important; }
+    .sl-card { flex:0 0 auto; min-width:180px; max-width:340px; border:1px solid #c8c8c8; border-radius:6px; padding:8px; background:#fff; color:#202124; }
+    [data-theme=dark] .sl-card { background:#292a2d; border-color:#555; color:#f1f3f4; }
     .sl-card.wide { min-width:300px; max-width:520px; }
     .sl-card h3 { margin:0 0 7px; font-size:12px; font-weight:650; }
     .sl-row { display:flex; align-items:center; gap:7px; flex-wrap:nowrap; margin:5px 0; }
     .sl-row > * { flex-shrink:0; }
-    .sl-field { display:flex; flex-direction:column; gap:3px; min-width:70px; color:var(--text-foreground-color, #222); }
-    .sl-input { min-width:72px; max-width:100%; border:1px solid var(--panel-border-color, #aaa); border-radius:4px; padding:5px 6px; background:var(--text-input-background-color, #fff); color:var(--text-input-foreground-color, #222); font:inherit; }
+    .sl-field { display:flex; flex-direction:column; gap:3px; min-width:70px; color:inherit; }
+    .sl-input { min-width:72px; max-width:100%; border:1px solid #aaa; border-radius:4px; padding:5px 6px; background:#fff; color:#202124; font:inherit; }
+    [data-theme=dark] .sl-input { background:#35363a; color:#fff; border-color:#666; }
     .sl-input[type=number] { width:78px; }
     .sl-input[type=range] { width:120px; }
-    .sl-button { border:1px solid var(--accent-color, #5965d8); background:var(--accent-color, #5965d8); color:white; border-radius:5px; padding:5px 9px; cursor:pointer; white-space:nowrap; }
-    .sl-button.secondary { background:transparent; color:inherit; border-color:var(--panel-border-color, #aaa); }
-    .sl-muted { color:var(--text-muted-color, #777); }
-    .sl-preview { border:1px dashed var(--panel-border-color, #aaa); border-radius:5px; padding:10px; min-width:250px; min-height:54px; white-space:pre-wrap; overflow-wrap:anywhere; font-family:serif; }
+    .sl-button { border:1px solid #526fc5; background:#526fc5; color:white; border-radius:5px; padding:5px 9px; cursor:pointer; white-space:nowrap; font:inherit; }
+    .sl-button.secondary { background:transparent; color:inherit; border-color:#aaa; }
+    .sl-muted { color:#5f6368; }
+    [data-theme=dark] .sl-muted { color:#bdc1c6; }
+    .sl-preview { border:1px dashed #aaa; border-radius:5px; padding:10px; min-width:250px; min-height:54px; white-space:pre-wrap; overflow-wrap:anywhere; font-family:serif; }
     .sl-glyphs { display:flex; gap:5px; flex-wrap:nowrap; align-items:center; min-height:60px; }
-    .sl-glyph { display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:38px; padding:5px; border:1px solid var(--panel-border-color, #ccc); border-radius:4px; font:28px/1.2 serif; }
-    .sl-glyph small { font:9px/1.2 monospace; color:var(--text-muted-color, #777); }
+    .sl-glyph { display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:38px; padding:5px; border:1px solid #ccc; border-radius:4px; font:28px/1.2 serif; }
+    .sl-glyph small { font:9px/1.2 monospace; color:#666; }
     .sl-result { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
     .sl-result-list { display:flex; flex-direction:column; gap:3px; max-height:none; }
-    .sl-ok { color:#24834b; } .sl-missing { color:#bd453f; }
-    .sl-bar { height:7px; background:var(--panel-border-color, #ddd); border-radius:9px; overflow:hidden; min-width:120px; }
-    .sl-bar > i { display:block; height:100%; background:var(--accent-color, #5965d8); }
+    .sl-ok { color:#18753c; } .sl-missing { color:#b3261e; }
+    .sl-bar { height:7px; background:#ddd; border-radius:9px; overflow:hidden; min-width:120px; }
+    .sl-bar > i { display:block; height:100%; background:#526fc5; }
     .sl-code { font:11px/1.5 ui-monospace,monospace; white-space:pre; }
-    .sl-status { padding:6px 8px; border-top:1px solid var(--panel-border-color, #ccc); color:var(--text-muted-color, #777); flex:0 0 auto; }
-    .sl-hidden-input { display:none; }
-    .sidebar-spacing-lab[data-theme=dark] { --panel-background-color:#242424; --panel-border-color:#4a4a4a; --text-foreground-color:#eee; --text-muted-color:#aaa; --text-input-background-color:#333; --text-input-foreground-color:#fff; --selected-background-color:#393d63; --accent-color:#929cff; }
-    .sidebar-spacing-lab[data-theme=light] { --panel-background-color:#fff; --panel-border-color:#d0d0d0; --text-foreground-color:#222; --text-muted-color:#666; --text-input-background-color:#fff; --text-input-foreground-color:#222; --selected-background-color:#e9ebff; --accent-color:#5965d8; }
-    @media (prefers-color-scheme: dark) { .sidebar-spacing-lab[data-theme=system] { --panel-background-color:#242424; --panel-border-color:#4a4a4a; --text-foreground-color:#eee; --text-muted-color:#aaa; --text-input-background-color:#333; --text-input-foreground-color:#fff; --selected-background-color:#393d63; --accent-color:#929cff; } }
-    @media (prefers-color-scheme: light) { .sidebar-spacing-lab[data-theme=system] { --panel-background-color:#fff; --panel-border-color:#d0d0d0; --text-foreground-color:#222; --text-muted-color:#666; --text-input-background-color:#fff; --text-input-foreground-color:#222; --selected-background-color:#e9ebff; --accent-color:#5965d8; } }
+    .sl-status { padding:5px 8px; border-top:1px solid #c8c8c8; color:#5f6368; flex:0 0 auto; font-size:10px; }
+    [data-theme=dark] .sl-status { border-color:#555; color:#bdc1c6; }
   `;
 
   constructor(editorController) {
     super(editorController);
     this.editorController = editorController;
     this.activeTab = "Reference";
-    this.theme = localStorage.getItem("fontra-spacing-lab-theme") || "system";
+    try { this.theme = localStorage.getItem("fontra-spacing-lab-theme") || "system"; } catch { this.theme = "system"; }
   }
 
   get glyphMap() {
@@ -108,9 +111,9 @@ export default class FontraSpacingLabPanel extends Panel {
   }
 
   getContentElement() {
-    const root = el("div", { class: "sidebar-spacing-lab", "data-theme": this.theme });
+    const root = el("div", { class: "sidebar-spacing-lab", "data-theme": this.theme, style: "display:flex;flex-direction:column;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;" });
     this.root = root;
-    const tabs = el("nav", { class: "sl-tabs", role: "tablist", "aria-label": "Spacing Lab workspaces" });
+    const tabs = el("nav", { class: "sl-tabs", role: "tablist", "aria-label": "Spacing Lab workspaces", style: "display:flex;flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;" });
     this.tabButtons = new Map();
     for (const tab of TABS) {
       const tabButton = el("button", { class: "sl-tab", role: "tab", "aria-selected": tab === this.activeTab, onclick: () => this.setTab(tab) }, [tab]);
@@ -122,10 +125,10 @@ export default class FontraSpacingLabPanel extends Panel {
     themeSelect.addEventListener("change", () => this.setTheme(themeSelect.value));
     root.append(el("div", { class: "sl-toolbar" }, [tabs, themeSelect]));
 
-    this.viewport = el("div", { class: "sl-viewport" });
+    this.viewport = el("div", { class: "sl-viewport", style: "display:block;flex:1 1 auto;width:100%;min-width:0;min-height:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x;" });
     this.panels = new Map();
     for (const tab of TABS) {
-      const panel = el("section", { class: `sl-panel${tab === this.activeTab ? " active" : ""}`, role: "tabpanel", "aria-label": tab });
+      const panel = el("section", { class: "sl-panel", role: "tabpanel", "aria-label": tab, hidden: tab !== this.activeTab, style: "display:flex;width:max-content;min-width:100%;min-height:100%;align-items:flex-start;gap:8px;padding:8px;" });
       this.panels.set(tab, panel); this.viewport.append(panel);
     }
     root.append(this.viewport);
@@ -138,13 +141,13 @@ export default class FontraSpacingLabPanel extends Panel {
 
   setTab(tab) {
     this.activeTab = tab;
-    for (const [name, panel] of this.panels) panel.classList.toggle("active", name === tab);
+    for (const [name, panel] of this.panels) panel.hidden = name !== tab;
     for (const [name, buttonNode] of this.tabButtons) buttonNode.setAttribute("aria-selected", String(name === tab));
   }
   setTheme(theme) {
     this.theme = theme;
     this.root.dataset.theme = theme;
-    localStorage.setItem("fontra-spacing-lab-theme", theme);
+    try { localStorage.setItem("fontra-spacing-lab-theme", theme); } catch { /* storage may be unavailable in embedded contexts */ }
   }
   updateStatus() {
     const count = Object.keys(this.glyphMap).length;
