@@ -58,17 +58,20 @@ export default class FontraSpacingLabPanel extends Panel {
     .sl-tab[aria-selected=true] { background:#dce5ff; border-color:#526fc5; color:#172b59; font-weight:650; }
     [data-theme=dark] .sl-tab[aria-selected=true] { background:#394b75; color:#fff; }
     .sl-theme { width:72px; flex:0 0 72px; min-width:0; }
-    .sl-viewport { display:block; width:100%; min-width:0; min-height:0; flex:1 1 auto; overflow-x:auto!important; overflow-y:hidden!important; overscroll-behavior-x:contain; touch-action:pan-x; scrollbar-width:thin; }
-    .sl-panel { display:flex; width:max-content; min-width:100%; min-height:100%; padding:8px; gap:8px; align-items:flex-start; white-space:normal; }
+    /* Workspace cards use a responsive natural layout. Horizontal scrolling is
+       reserved for tab navigation and explicitly wide specimen/glyph previews. */
+    .sl-viewport { display:block; width:100%; min-width:0; min-height:0; flex:1 1 auto; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; }
+    .sl-panel { display:flex; flex-flow:row nowrap; width:max-content; min-width:100%; max-width:none; min-height:0; padding:8px; gap:8px; align-items:flex-start; }
     .sl-panel[hidden] { display:none!important; }
-    .sl-card { flex:0 0 auto; min-width:180px; max-width:340px; border:1px solid #c8c8c8; border-radius:6px; padding:8px; background:#fff; color:#202124; }
+    .sl-card { flex:0 0 260px; width:260px; min-width:260px; max-width:260px; border:1px solid #c8c8c8; border-radius:6px; padding:8px; background:#fff; color:#202124; }
     [data-theme=dark] .sl-card { background:#292a2d; border-color:#555; color:#f1f3f4; }
-    .sl-card.wide { min-width:300px; max-width:520px; }
+    .sl-card.wide { flex-basis:320px; width:320px; min-width:320px; max-width:320px; }
     .sl-card h3 { margin:0 0 7px; font-size:12px; font-weight:650; }
-    .sl-row { display:flex; align-items:center; gap:7px; flex-wrap:nowrap; margin:5px 0; }
-    .sl-row > * { flex-shrink:0; }
-    .sl-field { display:flex; flex-direction:column; gap:3px; min-width:70px; color:inherit; }
-    .sl-input { min-width:72px; max-width:100%; border:1px solid #aaa; border-radius:4px; padding:5px 6px; background:#fff; color:#202124; font:inherit; }
+    .sl-row { display:flex; align-items:center; gap:7px; flex-wrap:wrap; min-width:0; margin:5px 0; }
+    .sl-row > * { flex:1 1 110px; min-width:0; }
+    .sl-field { display:flex; flex:1 1 120px; flex-direction:column; gap:3px; min-width:0; color:inherit; }
+    .sl-input { display:block; width:100%; min-width:0; max-width:100%; border:1px solid #aaa; border-radius:4px; padding:5px 6px; background:#fff; color:#202124; font:inherit; }
+    .sl-language-select { width:100%; min-width:0; height:132px; padding:5px; }
     [data-theme=dark] .sl-input { background:#35363a; color:#fff; border-color:#666; }
     .sl-input[type=number] { width:78px; }
     .sl-input[type=range] { width:120px; }
@@ -76,8 +79,8 @@ export default class FontraSpacingLabPanel extends Panel {
     .sl-button.secondary { background:transparent; color:inherit; border-color:#aaa; }
     .sl-muted { color:#5f6368; }
     [data-theme=dark] .sl-muted { color:#bdc1c6; }
-    .sl-preview { border:1px dashed #aaa; border-radius:5px; padding:10px; min-width:250px; min-height:54px; white-space:pre-wrap; overflow-wrap:anywhere; font-family:serif; }
-    .sl-glyphs { display:flex; gap:5px; flex-wrap:nowrap; align-items:center; min-height:60px; }
+    .sl-preview { border:1px dashed #aaa; border-radius:5px; padding:10px; width:100%; min-width:0; max-width:100%; min-height:54px; white-space:pre-wrap; overflow-wrap:anywhere; font-family:serif; }
+    .sl-glyphs { display:flex; gap:5px; flex-wrap:nowrap; align-items:center; min-width:0; max-width:100%; min-height:60px; overflow-x:auto; overflow-y:hidden; }
     .sl-glyph { display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:38px; padding:5px; border:1px solid #ccc; border-radius:4px; font:28px/1.2 serif; }
     .sl-glyph small { font:9px/1.2 monospace; color:#666; }
     .sl-result { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
@@ -88,6 +91,14 @@ export default class FontraSpacingLabPanel extends Panel {
     .sl-code { font:11px/1.5 ui-monospace,monospace; white-space:pre; }
     .sl-status { padding:5px 8px; border-top:1px solid #c8c8c8; color:#5f6368; flex:0 0 auto; font-size:10px; }
     [data-theme=dark] .sl-status { border-color:#555; color:#bdc1c6; }
+    @media (prefers-color-scheme:dark) {
+      .sidebar-spacing-lab[data-theme=system] { color:#f1f3f4; background:#202124; }
+      .sidebar-spacing-lab[data-theme=system] .sl-card { background:#292a2d; border-color:#555; color:#f1f3f4; }
+      .sidebar-spacing-lab[data-theme=system] .sl-input { background:#35363a; color:#fff; border-color:#666; }
+      .sidebar-spacing-lab[data-theme=system] .sl-tab { background:#303134; color:#f1f3f4; border-color:#666; }
+      .sidebar-spacing-lab[data-theme=system] .sl-tab[aria-selected=true] { background:#394b75; color:#fff; }
+      .sidebar-spacing-lab[data-theme=system] .sl-muted { color:#bdc1c6; }
+    }
   `;
 
   constructor(editorController) {
@@ -125,10 +136,10 @@ export default class FontraSpacingLabPanel extends Panel {
     themeSelect.addEventListener("change", () => this.setTheme(themeSelect.value));
     root.append(el("div", { class: "sl-toolbar" }, [tabs, themeSelect]));
 
-    this.viewport = el("div", { class: "sl-viewport", style: "display:block;flex:1 1 auto;width:100%;min-width:0;min-height:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x;" });
+    this.viewport = el("div", { class: "sl-viewport" });
     this.panels = new Map();
     for (const tab of TABS) {
-      const panel = el("section", { class: "sl-panel", role: "tabpanel", "aria-label": tab, hidden: tab !== this.activeTab, style: "display:flex;width:max-content;min-width:100%;min-height:100%;align-items:flex-start;gap:8px;padding:8px;" });
+      const panel = el("section", { class: "sl-panel", role: "tabpanel", "aria-label": tab, hidden: tab !== this.activeTab });
       this.panels.set(tab, panel); this.viewport.append(panel);
     }
     root.append(this.viewport);
@@ -143,6 +154,7 @@ export default class FontraSpacingLabPanel extends Panel {
     this.activeTab = tab;
     for (const [name, panel] of this.panels) panel.hidden = name !== tab;
     for (const [name, buttonNode] of this.tabButtons) buttonNode.setAttribute("aria-selected", String(name === tab));
+    if (this.viewport) this.viewport.scrollTop = 0;
   }
   setTheme(theme) {
     this.theme = theme;
@@ -202,7 +214,7 @@ export default class FontraSpacingLabPanel extends Panel {
   }
   renderLanguage() {
     const panel = this.panels.get("Language"); panel.replaceChildren();
-    const selector = el("select", { class: "sl-input", multiple: "multiple", size: "7", "aria-label": "Select languages" });
+    const selector = el("select", { class: "sl-input sl-language-select", multiple: "multiple", size: "7", "aria-label": "Select languages" });
     for (const [code, data] of Object.entries(LANGUAGES)) selector.append(el("option", { value: code, text: `${data.name} (${code})` }));
     selector.querySelector('option[value="en"]').selected = true;
     const results = el("div", { class: "sl-result-list" });

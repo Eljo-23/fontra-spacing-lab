@@ -1,6 +1,6 @@
 # Fontra Spacing Lab
 
-Version: 0.1.2  
+Version: 0.1.4  
 Target: Fontra 2026.12.0 or newer (local JavaScript plugin architecture)
 
 A compact sidebar workspace for glyph-sequence checks, cmap-based language coverage, specimen text exploration, and manual kerning feature export.
@@ -78,3 +78,16 @@ If the panel still does not appear, inspect the Fontra browser developer console
 - Sidebar root and viewport now constrain vertical overflow; both tab strip and workspace viewport explicitly support horizontal scrolling.
 - High-contrast light/dark colors are defined directly to avoid washed-out inherited theme tokens.
 - Theme preference storage is guarded for embedded browser contexts.
+
+
+## 0.1.3 responsive layout correction
+
+- Replaced the workspace-wide horizontal flex row with a responsive grid so cards and controls retain their natural form layout in narrow sidebars.
+- Removed horizontal scrolling from the entire workspace viewport; horizontal scrolling is limited to tab navigation and glyph preview strips.
+- Made language selection full-width and constrained its native multi-select height.
+- Made fields and control rows wrap instead of forcing all controls into one horizontal line.
+- Added operating-system dark-mode rules for the System theme.
+- Reset the workspace viewport to the top when changing tabs.
+
+
+Version 0.1.4 layout correction: tab navigation is unchanged. The active category content viewport now scrolls horizontally; category cards keep a stable readable width and controls/lists retain their natural internal layout. Vertical scrolling is disabled in the plugin content viewport.
