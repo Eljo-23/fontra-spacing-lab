@@ -516,7 +516,7 @@ export function createSpacingLab(container, hostContext = {}) {
     const fontStyle = family ? `font-family:'${escapeHtml(family)}',sans-serif;` : "";
     const presetBtns = Object.entries(SPECIMEN_PRESETS)
       .map(
-        ([k, text]) =>
+        ([k]) =>
           `<button type="button" class="fsl-btn" data-specimen-preset="${k}">${k}</button>`
       )
       .join("");
@@ -590,96 +590,4 @@ export function createSpacingLab(container, hostContext = {}) {
   });
 
   panelsHost.addEventListener("click", (ev) => {
-    const t = ev.target;
-    if (t.dataset.preset === "H-O") {
-      state.refChar = "H";
-      state.refPartner = "O";
-      renderActivePanel();
-    } else if (t.dataset.preset === "n-o") {
-      state.refChar = "n";
-      state.refPartner = "o";
-      renderActivePanel();
-    } else if (t.dataset.action === "apply-ref") {
-      const res = adapter.applySidebearings(state.refChar, state.refLsb, state.refRsb);
-      topbar.querySelector(".fsl-status").textContent = res.ok
-        ? `Updated ${state.refChar}`
-        : res.reason;
-    } else if (t.dataset.seqPreset) {
-      state.spacingSeq = t.dataset.seqPreset;
-      renderActivePanel();
-    } else if (t.dataset.specimenPreset) {
-      state.specimenText = SPECIMEN_PRESETS[t.dataset.specimenPreset] || state.specimenText;
-      renderActivePanel();
-    } else if (t.dataset.action === "add-kern") {
-      const pair = (state.customKernPair || "").slice(0, 2);
-      if (pair.length === 2) {
-        state.kerningPairs[pair] = suggestHeuristicKern(pair, adapter);
-        renderActivePanel();
-      }
-    } else if (t.dataset.action === "export-fea") {
-      const fea = generateFeaKerning(state.kerningPairs);
-      downloadTextFile("spacing-lab-kerning.fea", fea);
-    }
-  });
-
-  panelsHost.addEventListener("input", (ev) => {
-    const t = ev.target;
-    if (t.dataset.ref === "char") state.refChar = t.value || "H";
-    if (t.dataset.ref === "partner") state.refPartner = t.value || "O";
-    if (t.dataset.ref === "lsb") state.refLsb = Number(t.value) || 0;
-    if (t.dataset.ref === "rsb") state.refRsb = Number(t.value) || 0;
-    if (t.dataset.spacing === "seq") state.spacingSeq = t.value;
-    if (t.dataset.spec === "text") state.specimenText = t.value;
-    if (t.dataset.spec === "size") state.specimenSize = Number(t.value);
-    if (t.dataset.spec === "lh") state.specimenLineHeight = Number(t.value);
-    if (t.dataset.spec === "track") state.specimenTracking = Number(t.value);
-    if (t.dataset.kern === "custom") state.customKernPair = t.value;
-    if (t.dataset.kernPair) {
-      state.kerningPairs[t.dataset.kernPair] = Number(t.value) || 0;
-    }
-  });
-
-  panelsHost.addEventListener("change", (ev) => {
-    const t = ev.target;
-    if (t.dataset.lang) {
-      const id = t.dataset.lang;
-      if (t.checked) {
-        if (!state.selectedLanguages.includes(id)) state.selectedLanguages.push(id);
-      } else {
-        state.selectedLanguages = state.selectedLanguages.filter((x) => x !== id);
-        if (state.selectedLanguages.length === 0) state.selectedLanguages = ["english"];
-      }
-      renderActivePanel();
-    } else if (t.dataset.ref || t.dataset.spacing || t.dataset.spec) {
-      renderActivePanel();
-    }
-  });
-
-  setActiveTab(state.activeTab);
-  return { root, setActiveTab, adapter };
-}
-
-function downloadTextFile(filename, content) {
-  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-function escapeHtml(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&")
-    .replace(/</g, "<")
-    .replace(/>/g, ">")
-    .replace(/"/g, """);
-}
-
-/**
- * Default plugin entry hook expected by sidebar-style loaders.
- */
-export default function init(container, context) {
-  return createSpacingLab(container, context);
-}
+    const t =
